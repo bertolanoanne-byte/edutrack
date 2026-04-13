@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parents</title>
+     <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; 
+            background: #f0f4f8; 
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px;
+        }
+
+        /* Mobile View Container */
+        .mobile-view { 
+            width: 100%;
+            max-width: 420px;
+            background: white; 
+            min-height: 90vh;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        .header { 
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%); 
+            color: white; 
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 16px;
+            font-size: 1.3rem;
+        }
+
+        /* Tab Navigation */
+        .tab-nav {
+            display: flex;
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 0 20px;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 16px;
+            text-align: center;
+            color: #64748b;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .tab.active {
+            color: #1e40af;
+        }
+
+        .tab.active::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 20%;
+            width: 60%;
+            height: 3px;
+            background: #1e40af;
+            border-radius: 3px 3px 0 0;
+        }
+
+        /* Child Profile Section */
+        .child-profile { 
+            padding: 24px 20px;
+            background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
+        }
+
+        .section-title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #64748b;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        .profile-card { 
+            background: white;
+            border: 1px solid #e2e8f0; 
+            border-radius: 16px; 
+            padding: 20px; 
+            display: flex; 
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .avatar { 
+            width: 56px; 
+            height: 56px; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+            border-radius: 50%; 
+            margin-right: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .profile-info h4 {
+            color: #1e293b;
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+        }
+
+        .profile-stats {
+            display: flex;
+            gap: 16px;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        .profile-stats span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            padding: 20px;
+            background: white;
+        }
+
+        .action-btn-small {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            padding: 16px 8px;
+            background: #f8fafc;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .action-btn-small:hover {
+            background: #eff6ff;
+            transform: translateY(-2px);
+        }
+
+        .action-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+        }
+
+        .action-btn-small:nth-child(1) .action-icon { background: #dbeafe; }
+        .action-btn-small:nth-child(2) .action-icon { background: #dcfce7; }
+        .action-btn-small:nth-child(3) .action-icon { background: #fee2e2; }
+
+        .action-label {
+            font-size: 0.8rem;
+            color: #475569;
+            font-weight: 500;
+        }
+
+        /* Notifications */
+        .notifications { 
+            padding: 20px;
+            flex: 1;
+        }
+
+        .notification-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .badge {
+            background: #ef4444;
+            color: white;
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        .alert { 
+            padding: 18px; 
+            border-radius: 12px; 
+            margin-bottom: 12px;
+            position: relative;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .alert-icon {
+            font-size: 1.3rem;
+        }
+
+        .alert-content {
+            flex: 1;
+        }
+
+        .alert-content h4 {
+            font-size: 0.95rem;
+            color: #1e293b;
+            margin-bottom: 4px;
+        }
+
+        .alert-content p {
+            font-size: 0.85rem;
+            color: #64748b;
+            line-height: 1.4;
+        }
+
+        .alert-time {
+            font-size: 0.75rem;
+            color: #94a3b8;
+            margin-top: 8px;
+        }
+
+        .alert-red { 
+            background: #fef2f2; 
+            border-left: 4px solid #ef4444; 
+        }
+
+        .alert-yellow { 
+            background: #fffbeb; 
+            border-left: 4px solid #f59e0b; 
+        }
+
+        .alert-blue {
+            background: #eff6ff;
+            border-left: 4px solid #3b82f6;
+        }
+
+        /* Bottom Action */
+        .bottom-action {
+            padding: 20px;
+            background: white;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .btn-track { 
+            display: block; 
+            width: 100%; 
+            padding: 16px; 
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            color: white; 
+            text-align: center; 
+            border: none; 
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-track:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            body {
+                padding: 0;
+            }
+            .mobile-view {
+                border-radius: 0;
+                max-width: 100%;
+                min-height: 100vh;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .quick-actions {
+                gap: 8px;
+                padding: 15px;
+            }
+            .action-label {
+                font-size: 0.7rem;
+            }
+            .tab {
+                padding: 12px 8px;
+                font-size: 0.8rem;
+            }
+            .profile-info h4 {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+     <div class="mobile-view">
+        <div class="header">
+            <div class="header-title">EduTrack Parent</div>
+            <div class="header-icons">🔔 ⚙️</div>
+        </div>
+
+        <div class="tab-nav">
+            <div class="tab active">Home</div>
+            <div class="tab">Children</div>
+            <div class="tab">Messages</div>
+        </div>
+
+        <div class="child-profile">
+            <div class="section-title">Your Child</div>
+            <div class="profile-card">
+                <div class="avatar">AC</div>
+                <div class="profile-info">
+                    <h4>avrail ann Escarlan</h4>
+                    <div class="profile-stats">
+                        <span>📊 GPA: 3.7 (A-)</span>
+                        <span>📅 96% Attendance</span>
+                    </div>
+                </div>
+                <span style="margin-left: auto; font-size: 1.2rem;">›</span>
+            </div>
+        </div>
+
+        <div class="quick-actions">
+            <div class="action-btn-small">
+                <div class="action-icon">📊</div>
+                <span class="action-label">Grades</span>
+            </div>
+            <div class="action-btn-small">
+                <div class="action-icon">📅</div>
+                <span class="action-label">Attendance</span>
+            </div>
+            <div class="action-btn-small">
+                <div class="action-icon">💬</div>
+                <span class="action-label">Message</span>
+            </div>
+        </div>
+
+        <div class="notifications">
+            <div class="notification-header">
+                <div class="section-title">Recent Notifications</div>
+                <span class="badge">3</span>
+            </div>
+            
+            <div class="alert alert-red">
+                <div class="alert-icon">📋</div>
+                <div class="alert-content">
+                    <h4>New Report Card Available</h4>
+                    <p>Aria's Q2 report card has been published. Overall grade improved to A-.</p>
+                    <div class="alert-time">2 hours ago</div>
+                </div>
+            </div>
+            
+            <div class="alert alert-yellow">
+                <div class="alert-icon">⚠️</div>
+                <div class="alert-content">
+                    <h4>Math Quiz Alert</h4>
+                    <p>Aria scored 75% on the recent Math quiz, which is below her average of 85%.</p>
+                    <div class="alert-time">Yesterday</div>
+                </div>
+            </div>
+
+            <div class="alert alert-blue">
+                <div class="alert-icon">🎯</div>
+                <div class="alert-content">
+                    <h4>Assignment Completed</h4>
+                    <p>Science project submitted 2 days before deadline. Great work!</p>
+                    <div class="alert-time">3 days ago</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-action">
+            <button class="btn-track">
+                <span>📍</span>
+                Track Real-Time Attendance
+            </button>
+        </div>
+    </div>
+</body>
+</html>

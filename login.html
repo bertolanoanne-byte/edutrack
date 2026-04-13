@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - EduTrack</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #F3F4F6 0%, #E5E7EB 100%);
+    }
+    .login-container {
+      display: flex;
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      width: 900px;
+      max-width: 95%;
+      min-height: 500px;
+    }
+    .login-left {
+      flex: 1;
+      background: linear-gradient(135deg, #1E3A8A 0%, #3B82F6 100%);
+      color: white;
+      padding: 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .login-left h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+    .login-left p {
+      opacity: 0.9;
+    }
+    .login-right {
+      flex: 1;
+      padding: 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .logo-header {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .role-selector {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .role-btn {
+      flex: 1;
+      padding: 0.5rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: white;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    .role-btn.active {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: white;
+    }
+    .login-btn {
+      width: 100%;
+      padding: 0.75rem;
+      font-size: 1rem;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      .login-container {
+        flex-direction: column;
+        height: auto;
+        max-height: 95vh;
+        overflow-y: auto;
+      }
+      .login-left, .login-right {
+        padding: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-container">
+    <div class="login-left">
+      <h2>Welcome Back!</h2>
+      <p>Log in to access your EduTrack dashboard, check grades, monitor attendance, and communicate with the academic community.</p>
+    </div>
+    <div class="login-right">
+      <div class="logo-header">
+        <i class="fas fa-graduation-cap"></i> EduTrack
+      </div>
+      
+      <p class="text-muted" style="margin-bottom: 1rem;">Select your role to view demo dashboard:</p>
+      
+      <div class="role-selector" id="role-selector">
+        <button class="role-btn active" data-role="student">Student</button>
+        <button class="role-btn" data-role="teacher">Teacher</button>
+        <button class="role-btn" data-role="parent">Parent</button>
+        <button class="role-btn" data-role="admin">Admin</button>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" class="form-input" placeholder="demo@edutrack.com" value="demo@edutrack.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" class="form-input" placeholder="••••••••" value="password">
+      </div>
+      
+      <button class="btn btn-primary login-btn" onclick="handleLogin()">Sign In</button>
+      
+      <div style="text-align: center; margin-top: 1rem;">
+        <a href="index.html" class="text-sm">Back to Home</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let selectedRole = 'student';
+    
+    document.querySelectorAll('.role-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+        e.target.classList.add('active');
+        selectedRole = e.target.getAttribute('data-role');
+      });
+    });
+
+    function handleLogin() {
+      window.location.href = `${selectedRole}-dashboard.html`;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; 
+            background: #f0f4f8; 
+            display: flex; 
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar { 
+            width: 260px; 
+            background: linear-gradient(180deg, #1e3a8a 0%, #1e40af 100%); 
+            color: white; 
+            min-height: 100vh; 
+            padding: 25px 20px;
+            position: fixed;
+            left: 0;
+            top: 0;
+        }
+
+        .sidebar h3 { 
+            color: #60a5fa; 
+            font-size: 1.5rem; 
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sidebar h3::before {
+            content: "🎓";
+        }
+
+        .nav-item { 
+            padding: 14px 16px; 
+            margin-bottom: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-item:hover, .nav-item.active { 
+            background: rgba(255,255,255,0.15); 
+        }
+
+        .nav-item::before {
+            font-size: 1.1rem;
+        }
+
+        .nav-item:nth-child(2)::before { content: "📊"; }
+        .nav-item:nth-child(3)::before { content: "📝"; }
+        .nav-item:nth-child(4)::before { content: "📈"; }
+        .nav-item:nth-child(5)::before { content: "📅"; }
+
+        /* Main Content */
+        .main { 
+            flex: 1; 
+            margin-left: 260px;
+            padding: 30px 40px; 
+        }
+
+        .header {
+            margin-bottom: 30px;
+        }
+
+        .header h2 { 
+            color: #1e3a8a;
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #64748b;
+        }
+
+        .grid { 
+            display: grid; 
+            grid-template-columns: 2fr 1fr; 
+            gap: 24px; 
+            margin-bottom: 24px;
+        }
+
+        /* Cards */
+        .card { 
+            background: white; 
+            padding: 28px; 
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        .card h3 { 
+            color: #1e293b;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Grade Chart */
+        .chart-container {
+            height: 240px;
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .chart-bars {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            height: 180px;
+            gap: 20px;
+        }
+
+        .bar-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .bar {
+            width: 100%;
+            max-width: 60px;
+            background: linear-gradient(to top, #3b82f6, #60a5fa);
+            border-radius: 8px 8px 0 0;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .bar:hover {
+            opacity: 0.8;
+            transform: scaleY(1.02);
+        }
+
+        .bar-label {
+            font-size: 0.8rem;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .bar-value {
+            position: absolute;
+            top: -24px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #1e40af;
+        }
+
+        /* Attendance Circle */
+        .attendance-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+
+        .attendance-circle { 
+            width: 140px; 
+            height: 140px; 
+            border-radius: 50%;
+            border: 12px solid #e2e8f0;
+            border-top-color: #10b981;
+            border-right-color: #10b981;
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1e40af;
+            position: relative;
+            transform: rotate(-45deg);
+        }
+
+        .attendance-circle span {
+            transform: rotate(45deg);
+        }
+
+        .attendance-stats {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .attendance-stats p {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        .attendance-stats strong {
+            color: #10b981;
+            font-size: 1.2rem;
+        }
+
+        /* AI Recommendation */
+        .ai-recommendation { 
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border: none;
+            border-left: 5px solid #3b82f6;
+        }
+
+        .ai-recommendation h4 { 
+            color: #1e40af;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .ai-recommendation h4::before {
+            content: "🤖";
+        }
+
+        .ai-recommendation p {
+            color: #334155;
+            line-height: 1.6;
+        }
+
+        .ai-recommendation strong {
+            color: #1e40af;
+        }
+
+        .action-link {
+            display: inline-block;
+            margin-top: 12px;
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .action-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Quick Stats Row */
+        .quick-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .quick-stat {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .quick-stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1e40af;
+        }
+
+        .quick-stat-label {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-top: 4px;
+        }
+
+        /* Upcoming Assignments */
+        .assignments-list {
+            list-style: none;
+        }
+
+        .assignment-item {
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            background: #f8fafc;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            transition: transform 0.2s ease;
+        }
+
+        .assignment-item:hover {
+            transform: translateX(4px);
+        }
+
+        .assignment-icon {
+            width: 40px;
+            height: 40px;
+            background: #dbeafe;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 16px;
+            font-size: 1.2rem;
+        }
+
+        .assignment-details h4 {
+            color: #1e293b;
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+        }
+
+        .assignment-details p {
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+
+        .due-tag {
+            margin-left: auto;
+            padding: 6px 12px;
+            background: #fee2e2;
+            color: #991b1b;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .due-tag.upcoming {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            .quick-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                position: static;
+                min-height: auto;
+            }
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+            .header h2 {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .quick-stat-value {
+                font-size: 1.5rem;
+            }
+            .attendance-circle {
+                width: 100px;
+                height: 100px;
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+     <div class="sidebar">
+        <h3>EduTrack</h3>
+        <div class="nav-item active">Dashboard</div>
+        <div class="nav-item">Grades</div>
+        <div class="nav-item">Assignments</div>
+        <div class="nav-item">Progress</div>
+        <div class="nav-item">Schedule</div>
+    </div>
+
+    <div class="main">
+        <div class="header">
+            <h2>Welcome back, Avrail! 👋</h2>
+            <p>Here's your learning progress for this week</p>
+        </div>
+
+        <div class="quick-stats">
+            <div class="quick-stat">
+                <div class="quick-stat-value">3.7</div>
+                <div class="quick-stat-label">Current GPA</div>
+            </div>
+            <div class="quick-stat">
+                <div class="quick-stat-value">12</div>
+                <div class="quick-stat-label">Credits This Semester</div>
+            </div>
+            <div class="quick-stat">
+                <div class="quick-stat-value">87%</div>
+                <div class="quick-stat-label">Course Completion</div>
+            </div>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <h3>📊 Grade Progress</h3>
+                <div class="chart-container">
+                    <div class="chart-bars">
+                        <div class="bar-wrapper">
+                            <div class="bar" style="height: 85%;">
+                                <span class="bar-value">A-</span>
+                            </div>
+                            <span class="bar-label">Math</span>
+                        </div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="height: 75%; background: linear-gradient(to top, #f59e0b, #fbbf24);">
+                                <span class="bar-value">B</span>
+                            </div>
+                            <span class="bar-label">History</span>
+                        </div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="height: 90%; background: linear-gradient(to top, #10b981, #34d399);">
+                                <span class="bar-value">A</span>
+                            </div>
+                            <span class="bar-label">Science</span>
+                        </div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="height: 80%;">
+                                <span class="bar-value">B+</span>
+                            </div>
+                            <span class="bar-label">English</span>
+                        </div>
+                        <div class="bar-wrapper">
+                            <div class="bar" style="height: 95%; background: linear-gradient(to top, #10b981, #34d399);">
+                                <span class="bar-value">A+</span>
+                            </div>
+                            <span class="bar-label">Art</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>📅 Attendance Summary</h3>
+                <div class="attendance-section">
+                    <div class="attendance-circle">
+                        <span>34</span>
+                    </div>
+                    <div class="attendance-stats">
+                        <p>Days Present</p>
+                        <strong>96% Attendance Rate</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <h3>📝 Upcoming Assignments</h3>
+                <ul class="assignments-list">
+                    <li class="assignment-item">
+                        <div class="assignment-icon">📐</div>
+                        <div class="assignment-details">
+                            <h4>Algebra Problem Set #4</h4>
+                            <p>Mathematics • 5 problems remaining</p>
+                        </div>
+                        <span class="due-tag">Due Tomorrow</span>
+                    </li>
+                    <li class="assignment-item">
+                        <div class="assignment-icon">📖</div>
+                        <div class="assignment-details">
+                            <h4>History Essay: WWII</h4>
+                            <p>History • Draft in progress</p>
+                        </div>
+                        <span class="due-tag upcoming">Due in 3 days</span>
+                    </li>
+                    <li class="assignment-item">
+                        <div class="assignment-icon">🔬</div>
+                        <div class="assignment-details">
+                            <h4>Lab Report: Chemical Reactions</h4>
+                            <p>Science • Not started</p>
+                        </div>
+                        <span class="due-tag upcoming">Due next week</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="card ai-recommendation">
+                <h4>Personalized Learning (AI)</h4>
+                <p>Based on your recent quiz performance, we recommend focusing on:</p>
+                <p style="margin-top: 12px;"><strong>Algebra - Quadratic Equations</strong></p>
+                <p style="margin-top: 8px; font-size: 0.9rem;">Your last quiz showed improvement in linear equations but quadratic functions need more practice.</p>
+                <a href="#" class="action-link">Start Practice Session →</a>
+            </div>
+        </div>
+    </div>
+ 
+</body>
+</html>
